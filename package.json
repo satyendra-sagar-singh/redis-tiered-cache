@@ -1,0 +1,102 @@
+{
+  "name": "redis-tiered-cache",
+  "version": "0.1.0",
+  "description": "Distributed caching framework for Node.js — L1 memory + L2 Redis, cache stampede protection, tag invalidation, multi-cluster routing, and a plugin system.",
+  "keywords": [
+    "cache",
+    "redis",
+    "ioredis",
+    "distributed-cache",
+    "tiered-cache",
+    "multi-level-cache",
+    "cache-stampede",
+    "lru",
+    "invalidation",
+    "stale-while-revalidate",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Satyendra Sagar Singh",
+    "email": "satyendra.sagar@icloud.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satyendra-sagar-singh/redis-tiered-cache.git"
+  },
+  "homepage": "https://github.com/satyendra-sagar-singh/redis-tiered-cache#readme",
+  "bugs": {
+    "url": "https://github.com/satyendra-sagar-singh/redis-tiered-cache/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,md,json}\"",
+    "bench": "node --import tsx bench/index.ts",
+    "check:package": "publint && attw --pack .",
+    "prepublishOnly": "npm run typecheck && npm run test:coverage && npm run build && npm run check:package"
+  },
+  "peerDependencies": {
+    "@msgpack/msgpack": "^3.0.0",
+    "ioredis": "^5.4.0",
+    "lz4js": "^0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    },
+    "@msgpack/msgpack": {
+      "optional": true
+    },
+    "lz4js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^9.17.0",
+    "@msgpack/msgpack": "^3.0.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "ioredis": "^5.4.2",
+    "lz4js": "^0.2.0",
+    "prettier": "^3.4.2",
+    "publint": "^0.3.21",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
