@@ -63,7 +63,7 @@
     "format": "prettier --write \"**/*.{ts,md,json}\"",
     "format:check": "prettier --check \"**/*.{ts,md,json}\"",
     "bench": "node --import tsx bench/index.ts",
-    "check:package": "publint && attw --pack .",
+    "check:package": "publint && npm_config_dry_run=false attw --pack .",
     "prepublishOnly": "npm run typecheck && npm run test:coverage && npm run build && npm run check:package"
   },
   "peerDependencies": {

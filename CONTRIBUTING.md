@@ -98,3 +98,7 @@ Commit messages follow Conventional Commits: `feat:`, `fix:`, `perf:`, `docs:`, 
 3. `git push --follow-tags`.
 
 Pushing a `v*` tag triggers the publish workflow. It verifies the tag matches `package.json`, then runs `npm publish` — where `prepublishOnly` gates the release on typecheck, tests, build and `check:package`. Publishing uses npm trusted publishing via OIDC, so no npm token is stored in the repository.
+
+The **first** publish of a new package cannot use OIDC: trusted publishing is configured on the package's npmjs.com settings page, which requires the package to exist. Publish `0.1.0` manually (`npm login && npm publish`), enable trusted publishing for the GitHub repo, and every release after that goes through the workflow.
+
+The `npm_config_dry_run=false` in `check:package` is load-bearing, not noise. `npm publish --dry-run` exports `npm_config_dry_run=true`, which the nested `npm pack` inside `attw --pack .` inherits — no tarball gets written and the check fails with `ENOENT`. Clearing the flag keeps `npm publish --dry-run` working as a release preview.
