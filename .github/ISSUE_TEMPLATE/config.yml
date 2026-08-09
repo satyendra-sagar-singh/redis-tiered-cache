@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/satyendra-sagar-singh/redis-tiered-cache/security/advisories/new
+    about: Report security issues privately — never in a public issue.

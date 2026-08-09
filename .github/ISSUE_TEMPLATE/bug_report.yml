@@ -1,0 +1,63 @@
+name: Bug report
+description: Something is broken or behaving unexpectedly
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Minimal code that reproduces the issue — the cache operation that misbehaves, and the loader if it involves `wrap()`.
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Cache configuration
+      description: Your `createCache()` options, with credentials redacted. Most cache bugs turn out to be TTL, routing, or invalidation configuration.
+      render: typescript
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: redis-tiered-cache version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: redis
+    attributes:
+      label: Redis version and topology
+      placeholder: Redis 7.2, standalone with one replica / Redis Cluster / ElastiCache
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Node version and number of application instances
+      placeholder: Node 24, 6 pods
+    validations:
+      required: true
+  - type: checkboxes
+    id: known-behaviour
+    attributes:
+      label: Documented behaviour check
+      description: These are design properties, not defects — see the README's Limitations section.
+      options:
+        - label: This is not stale data within the documented consistency model (best-effort Pub/Sub invalidation, the `memory.ttl` window, or replica lag)
+          required: true
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Security check
+      options:
+        - label: This is not a security vulnerability (those go through [SECURITY.md](../blob/main/SECURITY.md), never public issues)
+          required: true
