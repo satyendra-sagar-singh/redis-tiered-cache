@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] — 2026-08-10
+
+### Fixed
+
+- Export `./package.json` from the `exports` map. Without it, `require('redis-tiered-cache/package.json')` failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`, which broke tooling that reads a dependency's manifest to report its version. Normal imports were unaffected.
+- Keep `npm publish --dry-run` working. It exports `npm_config_dry_run=true`, which the nested `npm pack` inside `attw --pack .` inherited, so `check:package` failed with `ENOENT` and took the whole `prepublishOnly` gate with it. A real publish was unaffected, which is why CI never caught it.
+
 ## [0.1.0] — 2026-08-09
 
 Initial release.
@@ -80,4 +87,5 @@ Initial release.
 - 273 hermetic tests plus an opt-in integration suite against a real Redis.
 - Zero-dependency benchmark suite.
 
+[0.1.1]: https://github.com/satyendra-sagar-singh/redis-tiered-cache/releases/tag/v0.1.1
 [0.1.0]: https://github.com/satyendra-sagar-singh/redis-tiered-cache/releases/tag/v0.1.0

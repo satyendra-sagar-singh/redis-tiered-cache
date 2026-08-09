@@ -1,6 +1,6 @@
 {
   "name": "redis-tiered-cache",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Distributed caching framework for Node.js — L1 memory + L2 Redis, cache stampede protection, tag invalidation, multi-cluster routing, and a plugin system.",
   "keywords": [
     "cache",
@@ -42,7 +42,8 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
